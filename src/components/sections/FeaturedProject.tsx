@@ -53,6 +53,7 @@ export default function FeaturedProject() {
                   맡은 일과 문제 해결 보기
                 </InternalButton>
                 {project.links.github && <ExternalButton href={project.links.github}>GitHub</ExternalButton>}
+                {project.links.ppt && <ExternalButton href={project.links.ppt}>발표 자료</ExternalButton>}
               </div>
             </div>
           </article>

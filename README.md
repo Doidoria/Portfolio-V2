@@ -34,11 +34,17 @@ src/
 
 `src/data/projects.ts`의 `projectsData` 배열에 항목을 추가합니다. 첫 번째 항목이 대표 프로젝트로 크게 보입니다. 설명 문자열 안에서 `` `값` ``처럼 백틱으로 감싼 부분은 코드 글꼴로 표시됩니다.
 
-## 시연 영상 넣기
+## 시연 영상 넣기 (Ye's Care 예정)
 
-1. 영상을 `public/videos/hangle-demo.mp4`로 저장합니다 (MP4, H.264, 1080p 이하, 30초~1분 권장).
-2. `src/data/projects.ts`의 Hangle 항목에서 `demo` 주석을 풉니다.
-3. Hangle 상세 페이지에 플레이어가 나타납니다.
+1. 영상을 `public/videos/yes-care-demo.mp4`로 저장합니다 (MP4, H.264, 1080p 이하, 30초~1분 권장).
+2. `src/data/projects.ts`의 Ye's Care 항목에서 `demo` 주석을 풉니다.
+3. 상세 페이지에 플레이어가 나타납니다.
+
+Hangle은 시연 영상 대신 Google Slides 발표 자료를 상세 페이지에 임베드합니다(`slides` 필드).
+
+## 대표 프로젝트 바꾸기
+
+`projectsData` 배열의 첫 번째 항목이 대표 프로젝트입니다. 순서를 바꾸고 `stats`를 채운 뒤, 첫 화면(`Hero.tsx`)의 로그인 순서 패널도 새 대표 프로젝트에 맞게 바꿉니다.
 
 ## 실행
 

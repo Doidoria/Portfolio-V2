@@ -121,6 +121,27 @@ export default async function ProjectDetailPage({ params }: Props) {
           </section>
         )}
 
+        {project.slides && (
+          <section aria-labelledby="slides-title" className="border-t border-line">
+            <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+              <h2 id="slides-title" className={sectionTitle}>
+                발표 자료
+              </h2>
+              <p className="mt-2 text-muted">{project.slides.caption}</p>
+              {/* 화면에 가까워질 때 불러와 첫 로딩에 영향을 주지 않는다 */}
+              <div className="mt-8 aspect-video overflow-hidden rounded-lg border border-line bg-media">
+                <iframe
+                  src={project.slides.embedUrl}
+                  title={`${project.title} 발표 자료`}
+                  loading="lazy"
+                  allowFullScreen
+                  className="h-full w-full"
+                />
+              </div>
+            </div>
+          </section>
+        )}
+
         <section aria-labelledby="work-title" className="border-t border-line">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2">
             <div>

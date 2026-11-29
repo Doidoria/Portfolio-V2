@@ -38,6 +38,13 @@ export interface DemoVideo {
   caption: string;
 }
 
+export interface Slides {
+  /** Google Slides 게시 링크의 /pub 를 /embed 로 바꾼 주소 */
+  embedUrl: string;
+  /** 발표 자료 설명 한 줄 */
+  caption: string;
+}
+
 export interface Stat {
   label: string;
   value: string;
@@ -71,6 +78,8 @@ export interface Project {
   apis?: ApiEndpoint[];
   /** 시연 영상. 있으면 상세 페이지 상단에 플레이어가 나온다 */
   demo?: DemoVideo;
+  /** 발표 자료 임베드. 있으면 상세 페이지에 슬라이드 뷰어가 나온다 */
+  slides?: Slides;
   /** 상세 페이지에 서버 구조도를 보여 줄지 (Hangle) */
   hasArchitecture?: boolean;
 }

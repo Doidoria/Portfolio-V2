@@ -98,12 +98,11 @@ export const projectsData: Project[] = [
         result: '프론트엔드와 백엔드 사이의 요청 형식 확인이 줄었고, 일정 지연 없이 12월 최종 배포를 마쳤습니다.',
       },
     ],
-    // TODO(태현): 시연 영상을 public/videos/hangle-demo.mp4 로 넣고 아래 주석을 풀면 상세 페이지에 플레이어가 나온다
-    // demo: {
-    //   src: '/videos/hangle-demo.mp4',
-    //   poster: '/images/projects/hangle.png',
-    //   caption: '로그인부터 CSV 제출, 자동 채점, 리더보드 반영까지',
-    // },
+    slides: {
+      embedUrl:
+        'https://docs.google.com/presentation/d/e/2PACX-1vSg1h9NvZNjzSKujmwQxGmT5QqN6h0Y2nqCdztCroEf7TVdp_FwLXbFe5L9KzNstQ/embed?start=false&loop=false&delayms=3000',
+      caption: '2025년 12월 최종 발표에 쓴 자료입니다. 화면 안에서 넘겨 보거나 전체 화면으로 볼 수 있습니다.',
+    },
     hasArchitecture: true,
     apis: [
       { method: 'POST', path: '/api/user/login', desc: 'JWT 로그인' },
@@ -119,6 +118,13 @@ export const projectsData: Project[] = [
   {
     // TODO(태현): 문제 해결의 '원인' 문장이 실제와 맞는지 확인
     // TODO(태현): 베타 테스트가 끝나면 화면 캡처(thumbnail), DB·배포 구성, 문제 해결 사례를 채우고 status를 지우기
+    // TODO(태현): 시연 영상을 public/videos/yes-care-demo.mp4 로 넣고 아래 주석을 풀면 상세 페이지에 플레이어가 나온다
+    // demo: {
+    //   src: '/videos/yes-care-demo.mp4',
+    //   caption: '[영상 설명 한 줄]',
+    // },
+    // TODO(태현): 대표 프로젝트로 바꾸려면 이 항목을 projectsData 배열 맨 앞으로 옮기고,
+    //   stats(수치 타일)를 채우고, Hero.tsx의 'Hangle 로그인 순서' 패널도 Ye's Care 내용으로 바꾸기
     id: 'yes-care',
     title: "Ye's Care",
     summary: '병원 동행 서비스와 이를 운영하는 관리자·매니저용 대시보드',
