@@ -20,7 +20,7 @@ export default function ProjectImage({
     return (
       <div className="absolute inset-0 flex flex-col items-start justify-end bg-brand-soft p-6" aria-hidden>
         <span className="text-2xl font-bold text-brand sm:text-3xl">{project.title}</span>
-        <span className="mt-1 text-sm text-brand/80">화면은 베타 테스트 후 공개 예정</span>
+        <span className="mt-1 text-sm text-brand/80">{project.placeholderNote ?? '화면 캡처 준비 중'}</span>
       </div>
     );
   }

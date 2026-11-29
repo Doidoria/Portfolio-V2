@@ -133,6 +133,7 @@ export const projectsData: Project[] = [
     backend: 'Spring Boot REST API, JWT 인증',
     tag: 'Spring Boot + Next.js',
     status: '베타 테스트 준비 중',
+    placeholderNote: '화면은 베타 테스트 후 공개 예정',
     highlights: [
       '관리자·매니저 대시보드와 역할별 접근 제어',
       'Spring Boot 공통 응답 형식과 전역 처리',
@@ -170,47 +171,94 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    id: 'do-tai-kun',
-    title: 'DoTaiKun',
-    summary: '마인크래프트 서버 공식 웹사이트. 공지 게시판, 건축 콘테스트 투표, 운영진 전용 관리 화면',
-    period: '2026.03 - 2026.04',
-    team: '개인 프로젝트',
-    backend: 'Firebase Auth, Firestore, Storage',
-    tag: 'React + Firebase',
+    // TODO(태현): 화면 캡처를 public/images/projects/bamkong.png 로 넣고 thumbnail: '/images/projects/bamkong.png' 추가
+    id: 'bamkong-guild',
+    title: '밤콩 길드 웹',
+    summary:
+      '직접 운영하는 게임 길드에서 실제로 쓰는 웹 서비스. 디스코드 로그인, 관리자 페이지, 육성 게임, 익명 문의 게시판',
+    period: '2026.09 - 진행 중',
+    team: '1인 풀스택, 실사용 서비스',
+    backend: 'Next.js Server Action, Firebase Admin SDK(Firestore), Vercel Cron',
+    tag: 'Next.js + Firebase Admin',
+    status: '운영 중',
     highlights: [
-      '운영진 전용 공지·콘테스트 관리 화면',
-      'Firestore로 투표 집계와 중복 투표 방지',
-      '모바일·태블릿 반응형',
+      'Firestore 접근을 Server Action과 Admin SDK로 서버에서만 처리',
+      '디스코드 로그인 후 길드 가입 여부를 서버에서 다시 확인',
+      '미니게임 점수를 서버 경과 시간 기준으로 제한',
     ],
-    stack: ['React', 'Vite', 'JavaScript', 'Tailwind CSS', 'Firebase', 'React Router'],
-    thumbnail: '/images/projects/dotaikun.png',
+    stack: [
+      'Next.js 16',
+      'TypeScript',
+      'Tailwind CSS 4',
+      'NextAuth (Discord OAuth)',
+      'Firebase Admin SDK',
+      'Vercel Cron',
+      'Discord Webhook',
+    ],
+    placeholderNote: '화면 캡처 준비 중',
     links: {
-      github: 'https://github.com/Doidoria/DoTaiKun-WEB',
-      live: 'https://do-tai-kun-web.vercel.app/',
+      github: 'https://github.com/Doidoria/Bamkong-Guild-Web',
+      live: 'https://bamkong-guild-web.vercel.app/',
     },
     overview: [
-      '운영 중인 마인크래프트 서버 유저에게 공지와 업데이트 소식을 전하고, 건축 콘테스트 투표를 받기 위해 만든 사이트입니다.',
-      '운영진은 Firebase Auth로 로그인해 이미지가 포함된 공지를 올리고, 유저는 로그인 없이 콘테스트에 투표합니다.',
+      '제가 운영하는 게임 길드에서 실제로 쓰는 웹 서비스입니다. 길드원은 디스코드로 로그인해 육성 게임, 익명 문의, 앨범, 이벤트 페이지를 이용하고, 운영진은 관리자 페이지에서 길드원과 이벤트를 관리합니다.',
+      '기획부터 화면, 서버 로직, 배포까지 혼자 맡고 있습니다. 브라우저에서 Firestore에 직접 접근하지 않고, 모든 읽기·쓰기를 서버에서 권한을 확인한 뒤 처리하도록 설계했습니다.',
     ],
     contributions: [
       {
         area: '백엔드',
         items: [
-          'Firebase Auth 이메일 로그인으로 운영진 전용 공지·콘테스트 관리 화면 분리',
-          '공지 이미지를 Firebase Storage에 올리고 다운로드 URL을 게시글에 저장',
-          '투표 수는 Firestore `increment`로 누적하고, 접속 IP를 기록해 중복 투표를 막음',
+          'Firebase 클라이언트 SDK 없이 Server Action과 Admin SDK로만 Firestore 접근. 보안 규칙에만 의존하지 않음',
+          '관리자 권한은 `proxy`(구 middleware)에서 1차 확인, 모든 관리자 Server Action은 `runAdminAction` 래퍼에서 다시 검증',
+          '길드원 기능은 `runMemberAction` 래퍼로 세션의 Discord ID에 해당하는 본인 문서에만 접근',
+          '디스코드 봇으로 요청 시점의 길드 가입 여부를 확인하고, Discord API 장애 시에는 로그인 당시 판정으로 대체',
+          '보상, 가격, 경험치는 서버 상수로 관리하고 클라이언트는 아이템·게임 ID만 전송',
+          'Firestore 문서 ID 검증으로 경로 조작 방지',
         ],
       },
       {
         area: '프론트엔드',
         items: [
-          'React Router로 소식, 커뮤니티, 콘테스트 페이지 구성',
-          '카테고리 필터, 검색, 더 보기 방식의 게시판 목록',
-          '모바일·태블릿 반응형 레이아웃',
+          '관리자 페이지: 길드원·경고·승급 관리, 이벤트 점수판, 문의 관리, 게임 유저 관리',
+          '밤콩 키우기 육성 게임: 레벨, 진화, 상점, 방 꾸미기, 미니게임, 리더보드',
+          '익명 문의 게시판, 앨범, 이벤트 페이지',
+        ],
+      },
+      {
+        area: '인프라',
+        items: [
+          'Vercel 배포, Vercel Cron 엔드포인트는 `CRON_SECRET` Bearer 헤더로 검증하고 시크릿이 없으면 요청 차단',
+          '문의 등록, 이벤트 결과, 방 공유를 Discord Webhook으로 길드 채널에 전송',
         ],
       },
     ],
-    troubleshooting: [],
+    troubleshooting: [
+      {
+        title: '미니게임 점수를 브라우저에서 조작할 수 있는 구조',
+        problem:
+          '미니게임은 브라우저에서 진행되기 때문에, 끝난 뒤 점수를 그대로 서버에 보내면 개발자 도구로 원하는 점수를 넣을 수 있었습니다.',
+        cause: '서버가 실제로 얼마 동안 플레이했는지 알 방법이 없어, 클라이언트가 보낸 점수를 믿을 수밖에 없었습니다.',
+        solution: [
+          '게임 시작 시 `startScoreGame`에서 시작 시각을 서버에 기록',
+          '종료 시 `finishScoreGame`에서 경과 시간 × 초당 최대 점수와 게임별 최대 점수 중 작은 값으로 점수를 자름',
+          '시작 기록이 없거나 유효 시간이 지난 요청은 무효 처리',
+        ],
+        result: '조작된 점수를 보내도 실제 플레이 시간에 맞는 상한까지만 지급됩니다.',
+      },
+      {
+        title: '익명 문의 게시판의 도배 방지',
+        problem:
+          '작성자 정보를 남기지 않는 익명 게시판이라, 사용자별로 등록 횟수를 막을 기준이 없고 짧은 시간에 글이 몰리면 도배를 막기 어려웠습니다.',
+        cause:
+          '등록 횟수를 확인하는 단계와 저장하는 단계가 나뉘어 있으면, 동시에 들어온 요청이 둘 다 확인을 통과해 한도를 넘을 수 있습니다.',
+        solution: [
+          '일정 시간 동안의 전체 등록 횟수를 별도 문서에 기록',
+          '횟수 확인과 문의 저장을 하나의 Firestore 트랜잭션(`runTransaction`)으로 처리',
+          '문의 문서에는 작성자 정보를 저장하지 않음',
+        ],
+        result: '동시 요청이 와도 등록 한도를 넘지 않고, 익명성도 유지됩니다.',
+      },
+    ],
   },
   {
     id: 'cafe-kiosk',

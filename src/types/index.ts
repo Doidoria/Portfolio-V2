@@ -69,6 +69,8 @@ export interface Project {
   stack: string[];
   /** 화면 캡처 경로. 없으면 제목으로 만든 대체 썸네일을 보여 준다 */
   thumbnail?: string;
+  /** 화면 캡처가 없을 때 대체 썸네일에 보여 줄 문구 (기본: '화면 캡처 준비 중') */
+  placeholderNote?: string;
   /** 진행 중인 프로젝트 표시 (예: '진행 중', '베타 테스트 중') */
   status?: string;
   links: ProjectLinks;

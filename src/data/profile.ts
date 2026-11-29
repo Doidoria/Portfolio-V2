@@ -29,14 +29,14 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Redis', usage: 'Refresh Token을 만료시간과 함께 저장하고 로그아웃 시 삭제' },
       { name: 'OAuth2', usage: '카카오, 네이버, 구글 로그인 연동' },
       { name: 'Spring AI', usage: 'Ollama 모델 연결, Swagger 문서 벡터 검색 챗봇' },
-      { name: 'Firebase', usage: 'DoTaiKun, Cafe Kiosk의 Auth, Firestore, Storage' },
+      { name: 'Firebase', usage: '밤콩 길드 웹(Admin SDK로 서버에서만 접근), Cafe Kiosk' },
     ],
   },
   {
     title: '프론트엔드',
     rows: [
-      { name: 'TypeScript, Next.js', usage: 'Cafe Kiosk, 이 포트폴리오 (App Router)' },
-      { name: 'React', usage: 'Hangle 로그인·설정 화면, DoTaiKun, DoAi' },
+      { name: 'TypeScript, Next.js', usage: '밤콩 길드 웹, Cafe Kiosk, 이 포트폴리오 (App Router)' },
+      { name: 'React', usage: 'Hangle 로그인·설정 화면, DoAi' },
       { name: 'Tailwind CSS', usage: '대부분의 개인 프로젝트 스타일링' },
       { name: 'Zustand', usage: 'Cafe Kiosk 장바구니 상태' },
     ],
