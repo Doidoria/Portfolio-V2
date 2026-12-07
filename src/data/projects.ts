@@ -178,7 +178,7 @@ export const projectsData: Project[] = [
       '직접 운영하는 게임 길드에서 실제로 쓰는 웹 서비스. 디스코드 로그인, 관리자 페이지, 육성 게임, 익명 문의 게시판',
     period: '2026.09 - 진행 중',
     team: '1인 풀스택, 실사용 서비스',
-    backend: 'Next.js Server Action, Firebase Admin SDK(Firestore), Vercel Cron',
+    backend: 'Next.js Server Action, Firebase Admin SDK(Firestore), Cloudflare Worker 예약 호출',
     tag: 'Next.js + Firebase Admin',
     status: '운영 중',
     highlights: [
@@ -192,7 +192,7 @@ export const projectsData: Project[] = [
       'Tailwind CSS 4',
       'NextAuth (Discord OAuth)',
       'Firebase Admin SDK',
-      'Vercel Cron',
+      'Cloudflare Workers',
       'Discord Webhook',
     ],
     placeholderNote: '화면 캡처 준비 중',
@@ -227,7 +227,7 @@ export const projectsData: Project[] = [
       {
         area: '인프라',
         items: [
-          'Vercel 배포, Vercel Cron 엔드포인트는 `CRON_SECRET` Bearer 헤더로 검증하고 시크릿이 없으면 요청 차단',
+          'Vercel 배포. 이벤트 알림은 Cloudflare Worker가 정해진 시각에 API를 호출하고, 서버는 `CRON_SECRET` Bearer 헤더를 검증하며 시크릿이 없으면 요청 차단',
           '문의 등록, 이벤트 결과, 방 공유를 Discord Webhook으로 길드 채널에 전송',
         ],
       },
