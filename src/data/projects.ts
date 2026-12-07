@@ -196,6 +196,7 @@ export const projectsData: Project[] = [
       'Discord Webhook',
     ],
     placeholderNote: '화면 캡처 준비 중',
+    thumbnail: '/images/projects/bamkong.png',
     links: {
       github: 'https://github.com/Doidoria/Bamkong-Guild-Web',
       live: 'https://bamkong-guild-web.vercel.app/',
