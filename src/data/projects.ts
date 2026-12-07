@@ -171,11 +171,10 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    // TODO(태현): 화면 캡처를 public/images/projects/bamkong.png 로 넣고 thumbnail: '/images/projects/bamkong.png' 추가
     id: 'bamkong-guild',
     title: '밤콩 길드 웹',
     summary:
-      '직접 운영하는 게임 길드에서 실제로 쓰는 웹 서비스. 디스코드 로그인, 관리자 페이지, 육성 게임, 익명 문의 게시판',
+      '직접 운영하는 테일즈런너 길드에서 실제로 쓰는 웹 서비스. 디스코드 로그인, 관리자 페이지, 육성 게임, 익명 문의 게시판',
     period: '2026.09 - 진행 중',
     team: '1인 풀스택, 실사용 서비스',
     backend: 'Next.js Server Action, Firebase Admin SDK(Firestore), Cloudflare Worker 예약 호출',
@@ -190,19 +189,20 @@ export const projectsData: Project[] = [
       'Next.js 16',
       'TypeScript',
       'Tailwind CSS 4',
+      'Framer Motion',
       'NextAuth (Discord OAuth)',
       'Firebase Admin SDK',
       'Cloudflare Workers',
+      'Discord API (Bot)',
       'Discord Webhook',
     ],
-    placeholderNote: '화면 캡처 준비 중',
     thumbnail: '/images/projects/bamkong.png',
     links: {
       github: 'https://github.com/Doidoria/Bamkong-Guild-Web',
       live: 'https://bamkong-guild-web.vercel.app/',
     },
     overview: [
-      '제가 운영하는 게임 길드에서 실제로 쓰는 웹 서비스입니다. 길드원은 디스코드로 로그인해 육성 게임, 익명 문의, 앨범, 이벤트 페이지를 이용하고, 운영진은 관리자 페이지에서 길드원과 이벤트를 관리합니다.',
+      '제가 운영하는 테일즈런너 "밤콩" 길드에서 실제로 쓰는 웹 서비스입니다. 길드원은 디스코드로 로그인해 육성 게임, 익명 문의, 앨범, 이벤트 페이지를 이용하고, 운영진은 관리자 페이지에서 길드원과 이벤트를 관리합니다.',
       '기획부터 화면, 서버 로직, 배포까지 혼자 맡고 있습니다. 브라우저에서 Firestore에 직접 접근하지 않고, 모든 읽기·쓰기를 서버에서 권한을 확인한 뒤 처리하도록 설계했습니다.',
     ],
     contributions: [
@@ -212,8 +212,10 @@ export const projectsData: Project[] = [
           'Firebase 클라이언트 SDK 없이 Server Action과 Admin SDK로만 Firestore 접근. 보안 규칙에만 의존하지 않음',
           '관리자 권한을 3단계로 검사: `proxy`(구 middleware)에서 1차, admin 레이아웃에서 2차, 모든 관리자 Server Action의 `runAdminAction` 래퍼에서 최종 검증',
           '길드원 기능은 `runMemberAction` 래퍼로 세션의 Discord ID에 해당하는 본인 문서에만 접근',
-          '디스코드 봇으로 요청 시점의 길드 가입 여부를 확인하고, Discord API 장애 시에는 로그인 당시 판정으로 대체',
-          '보상, 가격, 경험치는 서버 상수로 관리하고 클라이언트는 아이템·게임 ID만 전송',
+          '디스코드 봇으로 요청 시점의 길드 가입 여부를 확인하고, Discord API 장애 시에는 로그인 당시 판정으로 대체. 조회 결과는 5분간 메모리에 캐시해 호출 수 절감',
+          '보상, 가격, 경험치는 서버 상수로 관리하고 클라이언트는 아이템·게임 ID만 전송. 미니게임·랜덤 박스 결과는 서버에서 `crypto.randomInt`로 추첨',
+          '게임 상태 변경은 Firestore 트랜잭션 안에서 읽기 → 검증 → 저장',
+          '익명 문의 추천/비추천은 `문의ID_DiscordID` 문서로 1인 1반응을 보장하고, 카운트 변경과 함께 트랜잭션으로 처리',
           'Firestore 문서 ID 검증으로 경로 조작 방지',
         ],
       },
@@ -222,14 +224,16 @@ export const projectsData: Project[] = [
         items: [
           '관리자 페이지: 길드원·경고·승급 관리, 이벤트 점수판, 문의 관리, 게임 유저 관리',
           '밤콩 키우기 육성 게임: 레벨, 진화, 상점, 방 꾸미기, 미니게임, 리더보드',
-          '익명 문의 게시판, 앨범, 이벤트 페이지',
+          '꾸민 방을 이미지로 캡처(modern-screenshot)해 디스코드로 공유',
+          '익명 문의 게시판(분류·정렬·페이지네이션), 앨범, 이벤트 페이지',
+          '메인 UI 효과(Image Trail, Sticky Scroll, Tilt Card 등)는 transform/opacity만 쓰고, 터치 기기와 동작 줄이기 설정에서는 비활성화',
         ],
       },
       {
         area: '인프라',
         items: [
-          'Vercel 배포. 이벤트 알림은 Cloudflare Worker가 정해진 시각에 API를 호출하고, 서버는 `CRON_SECRET` Bearer 헤더를 검증하며 시크릿이 없으면 요청 차단',
-          '문의 등록, 이벤트 결과, 방 공유를 Discord Webhook으로 길드 채널에 전송',
+          'Vercel 배포. 이벤트 알림은 Cloudflare Worker가 정해진 시각에 API를 호출하고, 서버는 `CRON_SECRET` Bearer 헤더를 검증하며 시크릿이 없으면 요청 차단. 알림 회차는 Worker가 보내지 않고 서버가 호출 시각(한국 시간) 기준으로 계산',
+          '문의 등록, 이벤트 결과, 방 공유를 Discord Webhook으로 길드 채널에 전송. `allowed_mentions`로 @everyone 등 멘션을 막고 사용자 입력의 마크다운 문자 이스케이프',
         ],
       },
     ],
