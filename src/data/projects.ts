@@ -178,7 +178,7 @@ export const projectsData: Project[] = [
       '직접 운영하는 게임 길드에서 실제로 쓰는 웹 서비스. 디스코드 로그인, 관리자 페이지, 육성 게임, 익명 문의 게시판',
     period: '2026.09 - 진행 중',
     team: '1인 풀스택, 실사용 서비스',
-    backend: 'Next.js Server Action, Firebase Admin SDK(Firestore), Vercel Cron',
+    backend: 'Next.js Server Action, Firebase Admin SDK(Firestore), Cloudflare Worker 예약 호출',
     tag: 'Next.js + Firebase Admin',
     status: '운영 중',
     highlights: [
@@ -192,7 +192,7 @@ export const projectsData: Project[] = [
       'Tailwind CSS 4',
       'NextAuth (Discord OAuth)',
       'Firebase Admin SDK',
-      'Vercel Cron',
+      'Cloudflare Workers',
       'Discord Webhook',
     ],
     placeholderNote: '화면 캡처 준비 중',
@@ -210,7 +210,7 @@ export const projectsData: Project[] = [
         area: '백엔드',
         items: [
           'Firebase 클라이언트 SDK 없이 Server Action과 Admin SDK로만 Firestore 접근. 보안 규칙에만 의존하지 않음',
-          '관리자 권한은 `proxy`(구 middleware)에서 1차 확인, 모든 관리자 Server Action은 `runAdminAction` 래퍼에서 다시 검증',
+          '관리자 권한을 3단계로 검사: `proxy`(구 middleware)에서 1차, admin 레이아웃에서 2차, 모든 관리자 Server Action의 `runAdminAction` 래퍼에서 최종 검증',
           '길드원 기능은 `runMemberAction` 래퍼로 세션의 Discord ID에 해당하는 본인 문서에만 접근',
           '디스코드 봇으로 요청 시점의 길드 가입 여부를 확인하고, Discord API 장애 시에는 로그인 당시 판정으로 대체',
           '보상, 가격, 경험치는 서버 상수로 관리하고 클라이언트는 아이템·게임 ID만 전송',
@@ -228,7 +228,7 @@ export const projectsData: Project[] = [
       {
         area: '인프라',
         items: [
-          'Vercel 배포, Vercel Cron 엔드포인트는 `CRON_SECRET` Bearer 헤더로 검증하고 시크릿이 없으면 요청 차단',
+          'Vercel 배포. 이벤트 알림은 Cloudflare Worker가 정해진 시각에 API를 호출하고, 서버는 `CRON_SECRET` Bearer 헤더를 검증하며 시크릿이 없으면 요청 차단',
           '문의 등록, 이벤트 결과, 방 공유를 Discord Webhook으로 길드 채널에 전송',
         ],
       },
