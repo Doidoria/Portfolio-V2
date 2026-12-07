@@ -209,7 +209,7 @@ export const projectsData: Project[] = [
         area: '백엔드',
         items: [
           'Firebase 클라이언트 SDK 없이 Server Action과 Admin SDK로만 Firestore 접근. 보안 규칙에만 의존하지 않음',
-          '관리자 권한은 `proxy`(구 middleware)에서 1차 확인, 모든 관리자 Server Action은 `runAdminAction` 래퍼에서 다시 검증',
+          '관리자 권한을 3단계로 검사: `proxy`(구 middleware)에서 1차, admin 레이아웃에서 2차, 모든 관리자 Server Action의 `runAdminAction` 래퍼에서 최종 검증',
           '길드원 기능은 `runMemberAction` 래퍼로 세션의 Discord ID에 해당하는 본인 문서에만 접근',
           '디스코드 봇으로 요청 시점의 길드 가입 여부를 확인하고, Discord API 장애 시에는 로그인 당시 판정으로 대체',
           '보상, 가격, 경험치는 서버 상수로 관리하고 클라이언트는 아이템·게임 ID만 전송',
