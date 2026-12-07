@@ -40,9 +40,22 @@ export function ProjectMeta({ project }: { project: Project }) {
   );
 }
 
-export function ContributionList({ contributions }: { contributions: Contribution[] }) {
+export function ContributionList({
+  contributions,
+  wide = false,
+}: {
+  contributions: Contribution[];
+  /** 옆에 API 표가 없어 전체 너비를 쓸 때: 카드를 가로로 나란히 배치 */
+  wide?: boolean;
+}) {
+  const layout = !wide
+    ? 'space-y-4'
+    : contributions.length >= 3
+      ? 'grid gap-4 md:grid-cols-2 lg:grid-cols-3'
+      : 'grid gap-4 md:grid-cols-2';
+
   return (
-    <div className="space-y-4">
+    <div className={layout}>
       {contributions.map((group) => (
         <div key={group.area} className="rounded-lg border border-line p-6">
           <h3 className="mb-3 text-base font-bold text-brand">{group.area}</h3>
