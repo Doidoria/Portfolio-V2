@@ -50,6 +50,8 @@ export default async function ProjectDetailPage({ params }: Props) {
   const project = getProject(id);
   if (!project) notFound();
 
+  const apis = project.apis ?? [];
+  const hasApis = apis.length > 0;
   const sectionTitle = 'text-2xl font-bold tracking-[-0.02em]';
 
   return (
@@ -144,16 +146,16 @@ export default async function ProjectDetailPage({ params }: Props) {
 
         <section aria-labelledby="work-title" className="border-t border-line">
           <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2">
-            <div>
+            <div className={hasApis ? undefined : 'lg:col-span-2'}>
               <h2 id="work-title" className={`${sectionTitle} mb-6`}>
                 맡은 일
               </h2>
-              <ContributionList contributions={project.contributions} />
+              <ContributionList contributions={project.contributions} wide={!hasApis} />
             </div>
-            {project.apis && project.apis.length > 0 && (
+            {hasApis && (
               <div>
                 <h2 className={`${sectionTitle} mb-6`}>직접 만든 API</h2>
-                <ApiTable apis={project.apis} caption={`${project.title} 담당 API`} />
+                <ApiTable apis={apis} caption={`${project.title} 담당 API`} />
               </div>
             )}
           </div>
