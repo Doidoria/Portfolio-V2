@@ -171,6 +171,95 @@ export const projectsData: Project[] = [
     ],
   },
   {
+    id: 'jobpilot',
+    title: 'JobPilot',
+    summary: '채용공고를 붙여넣으면 AI가 정리해 저장하고, 내 기술과의 매칭률과 먼저 배울 기술을 계산해 주는 취업 트래커',
+    period: '2026.11 - 진행 중',
+    team: '개인 프로젝트',
+    backend: 'Next.js Server Action, PostgreSQL(Neon) + Drizzle ORM, OpenAI API',
+    tag: 'Next.js + PostgreSQL',
+    status: '운영 중',
+    highlights: [
+      '공고와 기술의 다대다 관계를 PostgreSQL로 설계하고 SQL로 집계',
+      'AI 응답을 스키마와 원문 대조로 다시 검증한 뒤 저장',
+      '동시 요청에도 지켜지는 AI 사용 한도와 공고 개수 한도',
+    ],
+    stack: [
+      'Next.js 16',
+      'TypeScript',
+      'PostgreSQL (Neon)',
+      'Drizzle ORM',
+      'Auth.js (Google)',
+      'OpenAI API',
+      'zod',
+      'Tailwind CSS 4',
+      'Vitest',
+      'Chrome Extension',
+    ],
+    thumbnail: '/images/projects/jobpilot.png',
+    links: {
+      github: 'https://github.com/Doidoria/JobPilot',
+      live: 'https://jobpilot-app-two.vercel.app',
+    },
+    overview: [
+      '취업 준비에 직접 쓰려고 만든 서비스입니다. 공고 하나를 분석하는 일은 챗봇으로도 되지만, 여러 공고에서 어떤 기술이 자주 요구되는지, 무엇을 배우면 매칭률이 가장 많이 오르는지는 데이터가 쌓여야 알 수 있습니다.',
+      'AI는 공고를 정형 데이터로 바꾸는 일과 예상 면접 질문을 만드는 일에만 씁니다. 매칭률과 학습 우선순위는 코드와 SQL로 계산해 결과가 항상 같고 테스트할 수 있습니다. 화면 캡처의 회사와 공고는 가상 데이터입니다.',
+    ],
+    contributions: [
+      {
+        area: '백엔드',
+        items: [
+          '공고, 기술, 보유 기술, 별칭을 관계형으로 설계. 같은 공고는 `UNIQUE(user_id, raw_hash)`로 중복 등록 차단',
+          '모든 조회·수정·삭제에서 공고 ID와 사용자 ID를 한 조건으로 확인. 다른 사용자의 공고는 없는 공고와 같은 404로 응답',
+          'OpenAI 구조화 출력을 zod로 다시 검증하고, 형식이 어긋나면 한 번 재시도한 뒤 직접 입력으로 전환',
+          '공고 개수 한도는 사용자 행을 `FOR UPDATE`로 잠그고 확인해 동시 저장에도 유지',
+          'OpenAI 키와 DB 접속 정보는 서버에서만 사용하고, `server-only`로 클라이언트 번들 유입을 빌드 단계에서 차단',
+        ],
+      },
+      {
+        area: '프론트엔드',
+        items: [
+          '기술 요구 빈도, 평균 매칭률, 마감 임박 공고를 보여 주는 대시보드',
+          '지원 상태를 6단계로 나눈 칸반 보드. 드래그 앤 드롭과 선택 메뉴 모두 지원',
+          '검색·필터·정렬 조건을 URL에 남기는 공고 목록과 공고 비교 화면',
+          '보고 있는 채용공고 본문을 등록 화면에 채워 주는 크롬 확장 프로그램 (Manifest V3)',
+        ],
+      },
+      {
+        area: '인프라',
+        items: [
+          'Vercel과 Neon으로 배포. 함수 리전을 DB와 같은 싱가포르로 맞춤',
+          '서버리스 환경에 맞춰 인스턴스당 DB 연결을 1개로 두고 Neon 풀러 사용. 마이그레이션은 직접 연결로 실행',
+          '매칭률, 학습 우선순위, 입력 검증을 Vitest 단위 테스트로 확인',
+        ],
+      },
+    ],
+    troubleshooting: [
+      {
+        title: '"A 또는 B" 조건 때문에 매칭률이 실제보다 낮게 나옴',
+        problem:
+          '"PHP 또는 Node.js"처럼 하나만 알면 되는 공고인데, 둘 중 하나를 알고 있어도 매칭률이 절반만 나왔습니다.',
+        cause: '공고와 기술을 일대일 조건으로만 저장해서, 선택 조건의 기술이 모두 각각의 필수 기술로 계산됐습니다.',
+        solution: [
+          '`posting_skills`에 `group_no`, `group_min`을 추가해 "이 중 N개" 조건을 묶음으로 저장',
+          '단독 기술은 "1개 중 1개" 묶음으로 보고 계산식을 하나로 유지',
+        ],
+        result: '선택 조건은 필요한 개수만 채우면 만점으로 계산되고, 상세 화면과 대시보드가 같은 계산식을 씁니다.',
+      },
+      {
+        title: '동시에 요청하면 AI 사용 한도를 넘을 수 있는 구조',
+        problem: 'AI 호출에는 비용이 들어 하루 사용 횟수를 제한해야 했습니다.',
+        cause:
+          '사용 횟수를 조회한 뒤 1을 더하는 두 단계로 처리하면, 동시에 들어온 요청이 모두 확인을 통과할 수 있습니다. 서버리스는 인스턴스마다 메모리가 달라 메모리에 횟수를 둘 수도 없었습니다.',
+        solution: [
+          '사용자와 날짜별 횟수를 PostgreSQL 테이블에 저장',
+          '`INSERT ... ON CONFLICT DO UPDATE ... WHERE count < 한도` 한 문장으로 확인과 증가를 함께 처리',
+        ],
+        result: '요청이 동시에 와도 한도를 넘지 않고, 한도를 다 쓰면 직접 입력으로 공고를 등록할 수 있습니다.',
+      },
+    ],
+  },
+  {
     id: 'bamkong-guild',
     title: '밤콩 길드 웹',
     summary:
@@ -216,14 +305,16 @@ export const projectsData: Project[] = [
           '보상, 가격, 경험치는 서버 상수로 관리하고 클라이언트는 아이템·게임 ID만 전송. 미니게임·랜덤 박스 결과는 서버에서 `crypto.randomInt`로 추첨',
           '게임 상태 변경은 Firestore 트랜잭션 안에서 읽기 → 검증 → 저장',
           '익명 문의 추천/비추천은 `문의ID_DiscordID` 문서로 1인 1반응을 보장하고, 카운트 변경과 함께 트랜잭션으로 처리',
+          '관리자의 변경 작업은 작업 기록과 같은 트랜잭션(또는 배치)으로 저장해, 변경만 되고 기록이 빠지는 경우를 방지',
+          '방 공유는 10분에 한 번으로 제한하고, 마지막 공유 시각을 트랜잭션으로 확인',
           'Firestore 문서 ID 검증으로 경로 조작 방지',
         ],
       },
       {
         area: '프론트엔드',
         items: [
-          '관리자 페이지: 길드원·경고·승급 관리, 이벤트 점수판, 문의 관리, 게임 유저 관리',
-          '밤콩 키우기 육성 게임: 레벨, 진화, 상점, 방 꾸미기, 미니게임, 리더보드',
+          '관리자 페이지: 길드원·경고·승급 관리, 이벤트 점수판, 문의 관리, 게임 유저 관리, 작업 기록 조회',
+          '밤콩 키우기 육성 게임: 최대 300레벨, 진화, 상점, 2.5D 방 꾸미기, 일일 미니게임 3종과 점수형 미니게임 4종, 리더보드',
           '꾸민 방을 이미지로 캡처(modern-screenshot)해 디스코드로 공유',
           '익명 문의 게시판(분류·정렬·페이지네이션), 앨범, 이벤트 페이지',
           '메인 UI 효과(Image Trail, Sticky Scroll, Tilt Card 등)는 transform/opacity만 쓰고, 터치 기기와 동작 줄이기 설정에서는 비활성화',
@@ -268,45 +359,83 @@ export const projectsData: Project[] = [
   {
     id: 'cafe-kiosk',
     title: 'Cafe Kiosk',
-    summary: '고객용 키오스크에서 주문하면 사장님 관리 화면에 바로 뜨는 카페 주문 시스템',
+    summary: '키오스크 주문이 관리자 화면과 매장 픽업 안내 화면에 실시간으로 반영되는 카페 주문 시스템',
     period: '2025.11 - 2025.12',
     team: '개인 프로젝트',
-    backend: 'Firestore 실시간 구독, Firebase Storage',
+    backend: 'Next.js Route Handler, Firebase Admin SDK, Firestore 보안 규칙',
     tag: 'Next.js + Firebase',
     highlights: [
-      '주문이 관리 화면에 새로고침 없이 반영',
-      '메뉴 등록·품절 처리, 당일 매출 집계',
-      'Zustand 장바구니 상태 관리',
+      '주문 금액과 주문번호를 서버 트랜잭션에서 계산',
+      '보안 규칙으로 관리자와 고객의 접근 범위 분리',
+      '단위 테스트와 보안 규칙 테스트를 PR마다 자동 실행',
     ],
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Zustand', 'Firebase'],
+    stack: [
+      'Next.js 16',
+      'TypeScript',
+      'Tailwind CSS 4',
+      'Zustand',
+      'Firebase Auth',
+      'Firestore',
+      'Firebase Admin SDK',
+      'Vitest',
+      'GitHub Actions',
+    ],
     thumbnail: '/images/projects/kiosk.png',
     links: {
       github: 'https://github.com/Doidoria/Cafe_Kiosk',
       live: 'https://cafe-kiosk.vercel.app/',
     },
     overview: [
-      '고객용 키오스크 화면과 사장님용 관리 화면을 하나의 Next.js 앱으로 만들었습니다. 키오스크에서 결제하면 Firestore 실시간 구독으로 관리 화면 주문 목록이 새로고침 없이 갱신됩니다.',
-      '관리 화면에서 메뉴 등록·수정·품절 처리와 당일 매출, 인기 메뉴 집계를 볼 수 있습니다.',
+      '고객용 키오스크, 관리자 화면, 매장 TV용 픽업 안내 화면을 하나의 Next.js 앱으로 만들었습니다. 주문과 메뉴 변경은 Firestore 실시간 구독으로 각 화면에 새로고침 없이 반영됩니다.',
+      '2025년에 만든 첫 버전을 2026년 11월에 다시 점검해, 관리자 인증과 서버 주문 처리, 보안 규칙, 테스트를 보강했습니다. Firebase와 Vercel의 무료 플랜 안에서 운영합니다.',
     ],
     contributions: [
       {
         area: '백엔드',
         items: [
-          '주문, 메뉴 컬렉션 구조 설계와 메뉴 이미지 Storage 업로드',
-          '`onSnapshot` 구독으로 관리 화면 주문 목록 실시간 반영',
-          '무료 플랜 저장 용량을 넘지 않도록 영업 마감 시 당일 주문을 일괄 삭제하는 기능',
+          '키오스크는 메뉴 ID, 수량, 옵션만 보내고 `/api/orders`가 DB 가격으로 금액을 다시 계산. 품절 확인, 주문번호 발급, 저장을 한 트랜잭션으로 처리',
+          'Firebase Auth로 관리자 로그인을 추가하고, 보안 규칙에서 관리자 UID만 메뉴와 주문 상태를 바꿀 수 있게 제한',
+          '픽업 안내 화면에는 주문번호만 담은 별도 문서를 공개해 주문 내역 노출 방지',
+          '영업 마감 시 완료된 주문만 날짜별 매출로 집계한 뒤 삭제. 기간 매출은 하루에 문서 1개만 읽음',
         ],
       },
       {
         area: '프론트엔드',
         items: [
-          'HOT/ICE, 사이즈, 샷 추가 옵션 선택과 수량 조절',
-          'Zustand로 장바구니 전역 상태 관리',
-          '결제 후 당일 순번 주문번호를 보여주고 5초 뒤 첫 화면으로 복귀',
+          'HOT/ICE, 사이즈, 샷 추가 옵션과 Zustand 장바구니. 60초 동안 조작이 없으면 첫 화면으로 초기화',
+          '접수, 제조 중, 픽업 대기, 픽업 완료로 나눈 주문 보드와 새 주문 알림음',
+          '최근 7일·30일 매출 그래프와 인기 메뉴',
+        ],
+      },
+      {
+        area: '인프라',
+        items: [
+          'GitHub Actions로 푸시와 PR마다 lint, 타입 체크, 단위 테스트, 빌드 실행',
+          'Firestore 에뮬레이터로 비로그인, 일반 사용자, 관리자 권한별 보안 규칙 테스트',
+          'Vercel 배포',
         ],
       },
     ],
     troubleshooting: [
+      {
+        title: '요청을 조작하면 0원 주문이 가능한 구조',
+        problem: '주문 금액을 브라우저에서 계산해 그대로 저장하고 있어, 요청을 조작하면 0원으로도 주문할 수 있었습니다.',
+        cause: '서버의 검증 없이 클라이언트가 Firestore에 주문을 직접 저장하는 구조였습니다.',
+        solution: [
+          '주문 생성을 `/api/orders`로 옮기고 DB에 저장된 가격으로 금액을 다시 계산',
+          '보안 규칙에서 클라이언트의 주문 생성을 차단',
+          '요청 크기와 항목 수, IP별 분당 요청 수 제한',
+        ],
+        result: '클라이언트가 보낸 금액은 쓰지 않고, 주문은 서버를 거쳐야만 저장됩니다.',
+        next: '요청 수를 서버 메모리에서 세기 때문에 서버리스 인스턴스마다 따로 집계됩니다. 정확히 제한하려면 Redis 같은 공유 저장소로 옮겨야 합니다.',
+      },
+      {
+        title: '동시에 주문하면 주문번호가 겹침',
+        problem: '키오스크 두 대에서 동시에 주문하면 같은 주문번호가 나올 수 있었습니다.',
+        cause: '당일 주문 수를 조회한 뒤 1을 더하는 방식이라, 두 요청이 같은 주문 수를 읽을 수 있었습니다.',
+        solution: ['날짜별 카운터 문서를 만들고, 번호 증가와 주문 저장을 한 트랜잭션으로 처리'],
+        result: '동시에 주문해도 번호가 겹치지 않고, 주문이 쌓여도 번호 발급에 드는 읽기는 1회로 일정합니다.',
+      },
       {
         title: '옵션 없는 디저트를 결제하면 주문 저장이 실패함',
         problem: '디저트처럼 옵션이 없는 메뉴를 장바구니에 담아 결제하면 Firestore 저장 단계에서 에러가 났습니다.',
@@ -315,32 +444,6 @@ export const projectsData: Project[] = [
         result: '메뉴 종류와 관계없이 결제가 정상 저장됩니다.',
       },
     ],
-  },
-  {
-    id: 'do-ai',
-    title: 'DoAi',
-    summary: 'OpenAI API를 연결한 채팅형 웹 애플리케이션',
-    period: '2025.07 - 2025.09',
-    team: '개인 프로젝트',
-    backend: 'OpenAI API 호출',
-    tag: 'React',
-    highlights: ['채팅 입력과 대화 목록 화면', 'OpenAI API 요청·응답 연동'],
-    stack: ['React', 'JavaScript', 'HTML/CSS'],
-    thumbnail: '/images/projects/doai.png',
-    links: {
-      github: 'https://github.com/Doidoria/DoAiGPT',
-      live: 'https://do-ai-gpt-fn.vercel.app/',
-    },
-    overview: [
-      'OpenAI API로 대화형 응답을 받아 보여주는 채팅 화면입니다. 질문 입력부터 응답 표시까지의 흐름을 React로 직접 구현했습니다.',
-    ],
-    contributions: [
-      {
-        area: '프론트엔드',
-        items: ['채팅 입력과 대화 목록 화면', 'OpenAI API 요청·응답 연동'],
-      },
-    ],
-    troubleshooting: [],
   },
 ];
 
